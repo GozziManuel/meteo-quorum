@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌦️ MeteoQuorum
 
-## Getting Started
+**Multi-model weather consensus aggregator.**  
+Smetti di aprire tre app meteo diverse per capire se pioverà: MeteoQuorum interroga simultaneamente i principali centri meteorologici mondiali e calcola il verdetto più affidabile a maggioranza.
 
-First, run the development server:
+---
+
+## 🎯 L'idea
+
+Le app meteo tradizionali mostrano quasi sempre un solo modello previsionale. Quando i centri meteo sono in disaccordo, l'utente riceve una previsione apparentemente certa ma poco affidabile.
+
+**MeteoQuorum** risolve il problema confrontando più fonti insieme:
+
+- **Verdetto a maggioranza:** aggrega le previsioni di diversi modelli indipendenti.
+- **Indice di Affidabilità:** mostra subito la percentuale di accordo.
+- **Consigli pratici:** trasforma i dati grezzi in indicazioni immediate (sport all'aperto, bucato, finestra asciutta migliore).
+
+---
+
+## 🌍 Modelli Integrati (via Open-Meteo API)
+
+- **ItaliaMeteo ARPAE** (`ICON-2I` – alta risoluzione 2 km per l'Italia)
+- **ECMWF** (Centro Europeo)
+- **DWD** (Germania)
+- **Météo-France** (Francia)
+- **NOAA GFS** (Stati Uniti)
+- **UK Met Office** (Regno Unito)
+
+---
+
+## 🛠️ Stack Tecnologico
+
+- **Next.js** (App Router) & **TypeScript**
+- **Tailwind CSS**
+- **Open-Meteo API** (Forecast & Geocoding, nessuna API key richiesta)
+
+---
+
+## 🚀 Avvio in locale
 
 ```bash
+git clone [https://github.com/GozziManuel/meteo-quorum.git](https://github.com/GozziManuel/meteo-quorum.git)
+cd meteo-quorum
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
