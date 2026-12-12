@@ -11,6 +11,7 @@
   --secondaryBlack: lab(26.9569% -1.47018 -15.6993);
   --hoverColor: lab(16.132% -0.318021 -14.6672);
   --borderColor: lab(91.7353% -0.998765 -4.76968);
+  --backgroundCardColor: lab(96.286% -0.852466 -2.46847);
 }
 
 body {

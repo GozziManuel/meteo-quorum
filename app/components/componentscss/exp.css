@@ -1,0 +1,15 @@
+.gridCard {
+  border-radius: 20px;
+  border: 1px solid var(--borderColor);
+  padding: 1.5rem;
+  background-color: var(--white);
+}
+
+.numberGridCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: bold;
+  background-color: var(--backgroundCardColor);
+}
