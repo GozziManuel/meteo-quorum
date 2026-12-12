@@ -1,0 +1,16 @@
+.logoNAV {
+  color: var(--white);
+  font-weight: bold;
+  background-color: var(--textcolor);
+  border-radius: 8px;
+}
+
+.rightNavButton {
+  background-color: var(--textcolor);
+  color: var(--white);
+  border-radius: 10px;
+}
+
+.rightNavButton:hover {
+  background-color: var(--hoverColor);
+}

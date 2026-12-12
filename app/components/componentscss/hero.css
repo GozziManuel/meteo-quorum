@@ -1,0 +1,48 @@
+.infoTopHero {
+  background-color: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--borderColor);
+  color: var(--secondaryColor);
+}
+
+/* MainTitle */
+.MainTitle {
+  color: var(--text-color);
+  font-weight: 800;
+}
+
+/* Input */
+.InputContainer {
+  border: solid 1px var(--borderColor);
+  background-color: var(--white);
+  padding: 0.5rem;
+}
+
+/* Button */
+
+.SearchButton {
+  background-color: var(--textcolor);
+  color: var(--white);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.SearchButton:hover {
+  background-color: var(--hoverColor);
+}
+
+/* Città Rapide Container */
+
+.RapidCityContainer {
+  border-radius: 20px;
+  background-color: var(--white);
+  border: 1px solid var(--borderColor);
+  transition: border 0.2s ease-in-out;
+  padding: 0.25rem 0.75rem;
+  color: var(--secondaryBlack);
+}
+
+.RapidCityContainer:hover {
+  border: 1px solid var(--thirdColor);
+}

@@ -1,26 +1,20 @@
 @import "tailwindcss";
 
+/*  */
+/* Root Css */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: lab(96 -1.22 -3.5);
+  --textcolor: lab(8 1.93 -14.95);
+  --secondaryColor: lab(35.5623% -1.74978 -15.4316);
+  --thirdColor: lab(65.5349% -2.25151 -14.5072);
+  --white: white;
+  --secondaryBlack: lab(26.9569% -1.47018 -15.6993);
+  --hoverColor: lab(16.132% -0.318021 -14.6672);
+  --borderColor: lab(91.7353% -0.998765 -4.76968);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--textcolor);
   font-family: Arial, Helvetica, sans-serif;
 }

@@ -1,25 +1,36 @@
+import "../componentscss/navbar.css";
+
 export default function Navbar() {
   return (
     <nav className="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex justify-between items-center">
-      <div className="">
-        <div className="">MQ</div>
-        <span className="">MeteoQuorum</span>
+      <div className="flex items-center gap-2.5">
+        {/* LOGO */}
+        <div className="w-8 h-8 flex items-center justify-center text-sm logoNAV">
+          MQ
+        </div>
+
+        {/* Title */}
+        <span className="font-bold text-xl tracking-tight">MeteoQuorum</span>
       </div>
 
-      <div className="">
-        <a href="#come-funziona" className="">
+      {/* Links */}
+      <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#come-funziona" className="hover:text-slate-900 transition">
           Come funziona
         </a>
-        <a href="#modelli" className="">
+        <a href="#modelli" className="hover:text-slate-900 transition">
           I modelli
         </a>
-        <a href="#funzionalita" className="">
+        <a href="#funzionalita" className="hover:text-slate-900 transition">
           Funzionalità
         </a>
       </div>
 
-      <a href="#prova" className="">
-        Apri l’app
+      <a
+        href="#prova"
+        className=" rightNavButton  text-xs sm:text-sm font-semibold px-5 py-2.5 transition"
+      >
+        placeholder
       </a>
     </nav>
   );
