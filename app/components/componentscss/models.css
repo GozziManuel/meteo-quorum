@@ -1,0 +1,12 @@
+.ModelsContainer {
+  border-radius: 20px;
+  border: 1px solid var(--borderColor);
+  background-color: var(--white);
+  text-align: center;
+}
+
+.ModelCard {
+  border-radius: 20px;
+  border: solid 1px var(--borderColor);
+  background-color: var(--backgroundCardColor2);
+}

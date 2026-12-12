@@ -1,4 +1,4 @@
-import "../componentscss/navbar.css";
+import "./componentscss/navbar.css";
 
 export default function Navbar() {
   return (

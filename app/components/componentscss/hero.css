@@ -23,7 +23,7 @@
 .SearchButton {
   background-color: var(--textcolor);
   color: var(--white);
-  border-radius: 10px;
+  border-radius: 20px;
   font-weight: 600;
   cursor: pointer;
 }
