@@ -1,0 +1,8 @@
+.linkFooter {
+  color: var(--secondaryColor);
+  transition: all 0.2s ease-in-out;
+}
+
+.linkFooter:hover {
+  color: var(--textcolor);
+}
