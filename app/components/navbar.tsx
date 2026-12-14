@@ -1,6 +1,14 @@
+"use client";
+
+import { useFocus } from "../context/focusContext";
 import "./componentscss/navbar.css";
 
 export default function Navbar() {
+  //
+
+  const { inputFocus } = useFocus();
+
+  //
   return (
     <nav className="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex justify-between items-center">
       <div className="flex items-center gap-2.5">
@@ -21,9 +29,12 @@ export default function Navbar() {
         <a href="#modelli" className="hover:text-slate-900 transition">
           I modelli
         </a>
-        <a href="#funzionalita" className="hover:text-slate-900 transition">
-          Funzionalità
-        </a>
+        <button
+          onClick={inputFocus}
+          className="hover:text-slate-900 transition cursor-pointer"
+        >
+          Consulta
+        </button>
       </div>
 
       <a
