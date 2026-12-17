@@ -54,3 +54,35 @@
 .RapidCityContainer:hover {
   border: 1px solid var(--thirdColor);
 }
+
+/* array list */
+
+.ArrayList {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 320px;
+  height: auto;
+  width: 100%;
+}
+.arrayElement {
+  border: 1px solid var(--borderColor);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: white;
+
+  transition: all 0.3s ease-in-out;
+}
+.arrayElement:hover {
+  transform: scale(1.04);
+}
+.nothingFound {
+  border: 1px solid var(--borderColor);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+}

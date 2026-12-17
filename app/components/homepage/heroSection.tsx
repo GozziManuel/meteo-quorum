@@ -2,12 +2,47 @@
 
 import { useFocus } from "@/app/context/focusContext";
 import "../componentscss/hero.css";
+import { geoLocalization } from "@/app/data/geoLocalization";
+import { useState } from "react";
+import Link from "next/link";
+
+type GeoResult = {
+  id: number;
+  name: string;
+  admin2?: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+};
 
 export default function HeroSection() {
   //
   //
   const { refInput } = useFocus();
+  // tracing input **
+  const [input, setInput] = useState("");
 
+  //
+  const [cityArray, setCityArray] = useState<GeoResult[]>([]);
+
+  //
+  const [notFound, setNotFound] = useState("");
+
+  // getting Data
+  async function gettingData(e: React.ChangeEvent<HTMLInputElement>) {
+    const newinput = e.target.value;
+    setInput(e.target.value);
+
+    // Setting Array
+    const array = await geoLocalization(newinput);
+    if (!array) {
+      return setCityArray([]);
+    } else setCityArray(array);
+    console.log(array, newinput);
+  }
+
+  // ***
+  //
   //
   return (
     <>
@@ -31,23 +66,41 @@ export default function HeroSection() {
         </p>
 
         {/* Barra di ricerca / CTA principale */}
+
         <div
           id="prova"
           className="InputContainer max-w-xl mx-auto rounded-2xl sm:rounded-full shadow-sm flex flex-col sm:flex-row gap-2"
         >
           <input
             type="text"
+            onChange={(e) => gettingData(e)}
+            value={input}
             ref={refInput}
             placeholder="Inserisci una città (es. Cervia, Milano, Tokyo)..."
             className="flex-1 px-4 py-3 text-sm bg-transparent outline-none InputSearch"
           />
-          <button
-            type="button"
-            className="rounded-xl SearchButton sm:rounded-full text-sm px-6 py-3 transition "
-          >
-            Verifica consenso
-          </button>
         </div>
+        {cityArray.length !== 0 ? (
+          <div className="ArrayList max-w-xl mx-auto mt-2 ">
+            {cityArray.map((el) => {
+              return (
+                <Link
+                  key={el.id}
+                  className="arrayElement py-3 px-2"
+                  href={`/meteo?name=${el.name}&latitude=${el.latitude}&longitude=${el.longitude}`}
+                >
+                  {el.name}
+                  {el.admin2 && ", "}
+                  {el.admin2}, {el.country}
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="ArrayList max-w-xl mx-auto mt-2 ">
+            <p className="nothingFound py-3 px-2">Nothing Found</p>
+          </div>
+        )}
 
         {/* Città rapide */}
         <div className="flex flex-wrap justify-center items-center gap-2 mt-4 text-xs text-slate-500">
